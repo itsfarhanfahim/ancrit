@@ -4,370 +4,612 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ancrit — Modern Venture Studio & Startup Builder</title>
-  <meta name="description" content="Ancrit is a premium venture studio. We ideate, fund, build, and scale our own B2B SaaS and AI products, and co-build with high-potential founders in exchange for equity.">
-  
-  <!-- SEO & Open Graph Tags -->
+  <meta name="description" content="Ancrit is a modern venture studio. We ideate, fund, build, and scale our own B2B SaaS and AI products, and co-build with high-potential founders in exchange for equity.">
+
+  <!-- Open Graph -->
   <meta property="og:title" content="Ancrit — Modern Venture Studio & Startup Builder">
-  <meta property="og:description" content="We build companies from zero to breakout. SaaS, AI, and digital products built internally or co-developed with founders for equity.">
+  <meta property="og:description" content="We build companies from zero to breakout. SaaS, AI, and digital infrastructure built internally or co-developed with founders for equity.">
   <meta property="og:type" content="website">
-  
-  <!-- CSS Stylesheet -->
+
+  <!-- Google Fonts: Bricolage Grotesque, Instrument Serif, Instrument Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="site-wrapper">
-    
-    <!-- Sticky Navigation Header -->
+  <!-- Global Film Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navbar -->
+  <div class="navbar-wrap">
     <header class="navbar" id="site-header">
-      <div class="nav-container">
-        <a href="#" class="logo" id="nav-logo">
-          <span class="logo-dot"></span>Ancrit
-        </a>
-        <nav class="nav-links" id="nav-menu">
-          <a href="#thesis" class="nav-link" id="link-thesis">Thesis</a>
-          <a href="#process" class="nav-link" id="link-process">Process</a>
-          <a href="#portfolio" class="nav-link" id="link-portfolio">Portfolio</a>
-        </nav>
-        <div class="status-badge" id="nav-status">
-          <span class="status-dot"></span>
-          <span>Studio Status: Building v1.0</span>
-        </div>
-      </div>
+      <a href="#" class="nav-logo" id="nav-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" opacity="0.35"/>
+          <path d="M12 3a9 9 0 0 1 9 9c0 3.5-2.5 6-5.5 6S10 15.5 10 12.5 11.8 9 14 9"/>
+          <circle cx="14" cy="12.5" r="1.4" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Ancrit</span>
+      </a>
+
+      <nav class="nav-links" id="nav-menu" aria-label="Primary navigation">
+        <a href="#thesis" class="nav-link">Thesis</a>
+        <a href="#focus" class="nav-link">Focus</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#co-build" class="nav-link">Co-Build</a>
+      </nav>
+
+      <button class="nav-cta" id="nav-cta-pitch" type="button">
+        Start a Conversation <i data-lucide="arrow-up-right" style="width:13px; height:13px;"></i>
+      </button>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" type="button">
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
     </header>
+  </div>
 
-    <!-- Main Content Area -->
-    <main class="site-main">
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#thesis" class="mobile-nav-link">Thesis</a>
+    <a href="#focus" class="mobile-nav-link">Focus</a>
+    <a href="#portfolio" class="mobile-nav-link">Portfolio</a>
+    <a href="#process" class="mobile-nav-link">Process</a>
+    <a href="#co-build" class="mobile-nav-link">Co-Build</a>
+    <button class="btn btn-lavender" id="mobile-cta-pitch" type="button" style="margin-top: 1rem;">
+      Pitch Your Idea <i data-lucide="arrow-up-right" style="width:14px; height:14px;"></i>
+    </button>
+  </div>
 
-      <!-- Hero Section -->
-      <section class="hero" id="section-hero">
-        <div class="hero-glow"></div>
-        <div class="container">
-          <div class="hero-content">
-            <div class="badge-wrapper">
-              <div class="hero-badge" id="hero-venture-badge">
-                <i data-lucide="zap" style="width:12px; height:12px;"></i> Venture Studio & Startup Builder
-              </div>
-            </div>
-            <h1 class="hero-title" id="hero-headline">
-              <span>We build companies</span><br>from zero to breakout.
-            </h1>
-            <p class="hero-subtitle" id="hero-tagline">
-              Ancrit is an independent startup studio. We ideate, build, and fund our own SaaS and AI engines, and partner with high-potential founders to co-develop products in exchange for equity.
-            </p>
-            <div class="hero-actions">
-              <button class="btn btn-primary" id="hero-cta-pitch">
-                Co-Build With Us <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
-              </button>
-              <a href="#thesis" class="btn btn-secondary" id="hero-cta-thesis">Read Our Thesis</a>
-            </div>
-          </div>
-        </div>
-      </section>
+  <main>
 
-      <!-- Studio Thesis Section -->
-      <section class="thesis" id="thesis">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-label">Our Thesis</span>
-            <h2 class="section-title">We build technical solutions for high-leverage industries.</h2>
-          </div>
-          
-          <div class="thesis-grid">
-            
-            <!-- Card 1 -->
-            <div class="glow-card" id="thesis-card-saas">
-              <div class="glow-card-content">
-                <div class="card-icon-wrapper">
-                  <i data-lucide="layers"></i>
-                </div>
-                <h3 class="card-title">B2B SaaS</h3>
-                <p class="card-desc">We build workflow-first SaaS products that replace legacy corporate interfaces. Our focus is on automation, exceptional UX, and frictionless integration.</p>
-              </div>
-            </div>
+    <!-- 1. HERO (DARK ATMOSPHERIC) -->
+    <section class="hero" id="section-hero">
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true">ANCRIT</div>
 
-            <!-- Card 2 -->
-            <div class="glow-card" id="thesis-card-ai">
-              <div class="glow-card-content">
-                <div class="card-icon-wrapper">
-                  <i data-lucide="cpu"></i>
-                </div>
-                <h3 class="card-title">AI Engines</h3>
-                <p class="card-desc">We design autonomous AI agents and intelligent data engines. We bypass simple wrapper structures to create core utility and model orchestration layers.</p>
-              </div>
-            </div>
+      <!-- Floating 4-point sparkles -->
+      <svg class="sparkle sparkle-1" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+      </svg>
+      <svg class="sparkle sparkle-2" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+      </svg>
+      <svg class="sparkle sparkle-3" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+      </svg>
 
-            <!-- Card 3 -->
-            <div class="glow-card" id="thesis-card-infra">
-              <div class="glow-card-content">
-                <div class="card-icon-wrapper">
-                  <i data-lucide="database"></i>
-                </div>
-                <h3 class="card-title">Digital Infra</h3>
-                <p class="card-desc">We develop developer tools, microservices, and specialized databases. We create the raw building blocks that enable rapid developer velocities.</p>
-              </div>
-            </div>
+      <div class="container hero-inner">
+        <span class="eyebrow eyebrow-dark eyebrow-pill">
+          <span class="eyebrow-dot"></span> Venture Studio &amp; Startup Builder
+        </span>
 
-          </div>
-        </div>
-      </section>
-
-      <!-- The Engine (Process Section) -->
-      <section class="process" id="process">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-label">The Engine</span>
-            <h2 class="section-title">Our rapid, systematic path to market readiness.</h2>
-          </div>
-
-          <div class="process-timeline" id="engine-timeline">
-            
-            <!-- Step 1 -->
-            <div class="timeline-step" id="step-validate">
-              <div class="step-node">01</div>
-              <div class="step-content">
-                <h3 class="step-title">Validate</h3>
-                <p class="step-desc">We pitch mock landings, perform deep customer discovery, and validate customer demand before writing a single line of production code.</p>
-              </div>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="timeline-step" id="step-build">
-              <div class="step-node">02</div>
-              <div class="step-content">
-                <h3 class="step-title">Build</h3>
-                <p class="step-desc">Our in-house design and engineering stack builds functional MVPs in weeks, leveraging pre-configured Auth, Billing, and UI boilerplate.</p>
-              </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="timeline-step" id="step-launch">
-              <div class="step-node">03</div>
-              <div class="step-content">
-                <h3 class="step-title">Launch</h3>
-                <p class="step-desc">We direct GTM strategy, run initial customer onboarding campaigns, release publicly, and optimize product-market alignment.</p>
-              </div>
-            </div>
-
-            <!-- Step 4 -->
-            <div class="timeline-step" id="step-scale">
-              <div class="step-node">04</div>
-              <div class="step-content">
-                <h3 class="step-title">Scale</h3>
-                <p class="step-desc">Once traction is clear, we recruit dedicated operating co-founders, transfer ownership, raise seed VC, and step into advisory roles.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- Portfolio Grid -->
-      <section class="portfolio" id="portfolio">
-        <div class="container">
-          <div class="section-header">
-            <span class="section-label">Spin-offs</span>
-            <h2 class="section-title">Active products currently built by Ancrit.</h2>
-          </div>
-
-          <div class="portfolio-grid">
-            
-            <!-- Card 1 -->
-            <div class="portfolio-card" id="portfolio-card-aether">
-              <div class="portfolio-preview">
-                <span class="preview-logo">AETHER</span>
-              </div>
-              <div class="portfolio-info">
-                <div class="portfolio-header">
-                  <h3 class="project-name">Aether AI</h3>
-                  <span class="status-pill status-live">Live</span>
-                </div>
-                <p class="project-tagline">Autonomous agent orchestration for continuous integration pipelines.</p>
-                <div class="project-tags">
-                  <span class="tag-badge">AI agents</span>
-                  <span class="tag-badge">DevOps</span>
-                  <span class="tag-badge">SaaS</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="portfolio-card" id="portfolio-card-logikflow">
-              <div class="portfolio-preview">
-                <span class="preview-logo">LOGIKFLOW</span>
-              </div>
-              <div class="portfolio-info">
-                <div class="portfolio-header">
-                  <h3 class="project-name">Logikflow</h3>
-                  <span class="status-pill status-beta">Beta</span>
-                </div>
-                <p class="project-tagline">Visual procurement workflow automation for mid-market manufacturing.</p>
-                <div class="project-tags">
-                  <span class="tag-badge">B2B SaaS</span>
-                  <span class="tag-badge">Workflows</span>
-                  <span class="tag-badge">Next.js</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="portfolio-card" id="portfolio-card-indexdb">
-              <div class="portfolio-preview">
-                <span class="preview-logo">INDEXDB</span>
-              </div>
-              <div class="portfolio-info">
-                <div class="portfolio-header">
-                  <h3 class="project-name">IndexDB</h3>
-                  <span class="status-pill status-dev">In Development</span>
-                </div>
-                <p class="project-tagline">Lightweight, ultra-low latency JSON storage layer built in Rust.</p>
-                <div class="project-tags">
-                  <span class="tag-badge">Rust</span>
-                  <span class="tag-badge">Database</span>
-                  <span class="tag-badge">Open Source</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- Co-Founder Callout -->
-      <section class="cta-section" id="co-build">
-        <div class="container">
-          <div class="cta-box">
-            <div class="cta-content">
-              <h2 class="cta-title">Build with the studio.</h2>
-              <p class="cta-desc">
-                Are you a technical builder, domain expert, or seasoned startup founder? We provide $150k in starting capital, design support, engineering resources, and a validated thesis. Let's build the next breakout product together.
-              </p>
-              <button class="btn btn-primary" id="cta-pitch-btn">
-                Pitch Your Idea <i data-lucide="send" style="width:16px; height:16px;"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Footer Section -->
-    <footer class="footer" id="site-footer">
-      <div class="container">
-        
-        <div class="footer-top">
-          <div class="footer-info">
-            <a href="#" class="logo footer-logo"><span class="logo-dot"></span>Ancrit</a>
-            <p class="footer-desc">A modern Venture Studio & Startup Builder. We design, engineer, and scale B2B software systems from zero to breakout.</p>
-          </div>
-          <div class="footer-links-grid">
-            <div>
-              <h4 class="footer-column-title">Studio</h4>
-              <ul class="footer-links">
-                <li><a href="#thesis" class="footer-link">Thesis</a></li>
-                <li><a href="#process" class="footer-link">Process</a></li>
-                <li><a href="#portfolio" class="footer-link">Portfolio</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 class="footer-column-title">Connect</h4>
-              <ul class="footer-links">
-                <li><a href="#" class="footer-link" id="footer-btn-pitch">Pitch Idea</a></li>
-                <li><a href="mailto:build@ancrit.com" class="footer-link">Email Us</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Studio Disclaimer Box -->
-        <div class="footer-disclaimer-card" id="disclaimer-card">
-          <i data-lucide="info" class="disclaimer-icon" style="width: 20px; height: 20px;"></i>
-          <p class="disclaimer-text">
-            <strong>Studio Disclaimer:</strong> Ancrit operates exclusively as a venture builder and incubator. We are not an agency, software house, or consultant group. We do not provide development services for hire. We invest capital, code, and operational hours strictly into our own internal spin-offs or in equity-based partnerships with validation-driven co-founders.
-          </p>
-        </div>
-
-        <div class="footer-bottom">
-          <p class="copyright">&copy; 2026 Ancrit Inc. All rights reserved.</p>
-          <div class="footer-socials">
-            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="X (formerly Twitter)">
-              <i data-lucide="twitter" style="width:18px; height:18px;"></i>
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="LinkedIn">
-              <i data-lucide="linkedin" style="width:18px; height:18px;"></i>
-            </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="GitHub">
-              <i data-lucide="github" style="width:18px; height:18px;"></i>
-            </a>
-          </div>
-        </div>
-
+        <h1 class="hero-title-wrap">
+          <span class="hero-line-heavy">We Build</span>
+          <span class="hero-line-serif">from zero to breakout.</span>
+        </h1>
       </div>
-    </footer>
 
-    <!-- Interactive Pitch Modal -->
-    <div class="modal-overlay" id="pitch-modal" aria-hidden="true" role="dialog">
-      <div class="modal-card">
-        <button class="modal-close" id="modal-close-btn" aria-label="Close modal">
-          <i data-lucide="x" style="width:18px; height:18px;"></i>
-        </button>
-        
-        <div class="modal-body-content" id="modal-form-body">
-          <div class="modal-header">
-            <h3 class="modal-title">Pitch Your Venture</h3>
-            <p class="modal-subtitle">Tell us about what you want to build. We review submissions within 48 hours.</p>
-          </div>
-          
-          <form id="pitch-form" novalidate>
-            <div class="form-group">
-              <label for="founder-name" class="form-label">Your Name</label>
-              <input type="text" id="founder-name" class="form-input" placeholder="Sarah Chen" required autocomplete="name">
-            </div>
-            
-            <div class="form-group">
-              <label for="founder-email" class="form-label">Email Address</label>
-              <input type="email" id="founder-email" class="form-input" placeholder="sarah@example.com" required autocomplete="email">
-            </div>
-            
-            <div class="form-group">
-              <label for="founder-pitch" class="form-label">The Concept / Product Idea</label>
-              <textarea id="founder-pitch" class="form-input" placeholder="Describe the problem, solution, and validation you have done..." required></textarea>
-            </div>
+      <!-- Full-width Ticker Marquee -->
+      <div class="ticker-band" aria-hidden="true">
+        <div class="ticker-track">
+          <span class="ticker-item">B2B SaaS</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item ticker-item-serif">Ideas</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">AI Engines</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item ticker-item-serif">Execution</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">Digital Infrastructure</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item ticker-item-serif">Real Impact</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">B2B SaaS</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item ticker-item-serif">Ideas</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">AI Engines</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item ticker-item-serif">Execution</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">Digital Infrastructure</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item ticker-item-serif">Real Impact</span>
+          <span class="ticker-sep">◆</span>
+        </div>
+      </div>
 
-            <div class="form-group">
-              <label for="founder-deck" class="form-label">Deck or Pitch Link (Optional)</label>
-              <input type="url" id="founder-deck" class="form-input" placeholder="https://docsend.com/..." autocomplete="url">
-            </div>
-            
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" id="form-submit-btn">
-              Submit Pitch Idea <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
-            </button>
-          </form>
+      <div class="container hero-inner">
+        <p class="hero-subtitle">
+          Ancrit is an independent startup studio. We ideate, build, and fund our own SaaS and AI engines, and partner with high-potential founders to co-develop products in exchange for equity.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-lavender" id="hero-cta-pitch" type="button">
+            Co-Build With Us <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+          </button>
+          <a href="#thesis" class="btn btn-ghost-dark" id="hero-cta-thesis">
+            Read Our Thesis
+          </a>
         </div>
 
-        <!-- Success Screen -->
-        <div class="form-success-message" id="modal-success-body">
-          <div class="success-icon-wrapper">
-            <i data-lucide="check" style="width: 32px; height: 32px;"></i>
-          </div>
-          <h3 class="modal-title">Pitch Received</h3>
-          <p class="modal-subtitle">
-            Thanks for sharing. Our investment team will review the concept and contact you if we see potential alignment.
+        <div class="hero-footer-bar">
+          <span class="hero-micro">Validate · Build · Launch · Scale</span>
+          <a href="#thesis" class="scroll-stamp" aria-label="Scroll to Thesis">
+            <svg class="ring" viewBox="0 0 100 100">
+              <defs>
+                <path id="circlePath" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
+              </defs>
+              <text font-family="JetBrains Mono, monospace" font-size="9.2" fill="currentColor" letter-spacing="2.8">
+                <textPath href="#circlePath">SCROLL DOWN • ANCRIT STUDIO • </textPath>
+              </text>
+            </svg>
+            <i data-lucide="arrow-down" style="width:16px; height:16px;"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT / THESIS (LIGHT EDITORIAL PAPER) -->
+    <section class="paper-section" id="thesis">
+      <div class="container">
+        <div class="section-top">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Our Thesis</span>
+          <h2 class="section-heading">Who we are<span class="accent-dot">.</span></h2>
+          <p class="section-lead">
+            We build technical solutions for high-leverage industries. Not an agency, not a consultancy — a studio that puts capital, code, and conviction into every product we launch.
           </p>
-          <button class="btn btn-secondary" style="margin-top: 1rem; width: 100%;" id="success-close-btn">
-            Return to Studio
+        </div>
+
+        <div class="split-grid-2">
+          <span class="circuit-cross" aria-hidden="true">+</span>
+
+          <div class="split-cell">
+            <span class="card-index">01</span>
+            <h3 class="editorial-card-title">Internal Ventures</h3>
+            <div class="short-accent-rule"></div>
+            <p class="editorial-card-desc">
+              We originate ideas inside the studio, validate real demand before writing production code, and ship full-stack B2B software and AI infrastructure with our own capital and engineering stack.
+            </p>
+          </div>
+
+          <div class="split-cell">
+            <span class="card-index">02</span>
+            <h3 class="editorial-card-title">Founder Co-Builds</h3>
+            <div class="short-accent-rule"></div>
+            <p class="editorial-card-desc">
+              We partner with technical builders and domain experts to turn sharp insights into breakout companies — contributing starting capital, design, engineering velocity, and GTM execution for equity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOCUS AREAS (LIGHT EDITORIAL PAPER + MARQUEE) -->
+    <section class="paper-section" id="focus" style="padding-top: 4rem;">
+      <div class="container" style="margin-bottom: 2.5rem;">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> What We Build</span>
+      </div>
+
+      <div class="serif-marquee-band" aria-hidden="true">
+        <div class="serif-marquee-track">
+          <span class="serif-marquee-item">B2B SaaS</span>
+          <span class="serif-marquee-diamond">◆</span>
+          <span class="serif-marquee-item">Autonomous AI Engines</span>
+          <span class="serif-marquee-diamond">◆</span>
+          <span class="serif-marquee-item">Digital Infrastructure</span>
+          <span class="serif-marquee-diamond">◆</span>
+          <span class="serif-marquee-item">Developer Tooling</span>
+          <span class="serif-marquee-diamond">◆</span>
+          <span class="serif-marquee-item">B2B SaaS</span>
+          <span class="serif-marquee-diamond">◆</span>
+          <span class="serif-marquee-item">Autonomous AI Engines</span>
+          <span class="serif-marquee-diamond">◆</span>
+          <span class="serif-marquee-item">Digital Infrastructure</span>
+          <span class="serif-marquee-diamond">◆</span>
+          <span class="serif-marquee-item">Developer Tooling</span>
+          <span class="serif-marquee-diamond">◆</span>
+        </div>
+      </div>
+
+      <div class="container" style="margin-top: 3.5rem;">
+        <div class="circuit-line-h" aria-hidden="true">
+          <span class="circuit-node"></span>
+          <span class="circuit-node"></span>
+          <span class="circuit-node"></span>
+        </div>
+
+        <div class="focus-grid-3">
+          <div class="focus-cell">
+            <span class="card-index">01</span>
+            <div class="focus-icon"><i data-lucide="layers" style="width:24px; height:24px;"></i></div>
+            <h3 class="focus-title">B2B SaaS</h3>
+            <p class="focus-desc">
+              We build workflow-first SaaS products that replace legacy corporate interfaces. Our focus is on automation, exceptional UX, and frictionless integration.
+            </p>
+          </div>
+
+          <div class="focus-cell">
+            <span class="card-index">02</span>
+            <div class="focus-icon"><i data-lucide="cpu" style="width:24px; height:24px;"></i></div>
+            <h3 class="focus-title">AI Engines</h3>
+            <p class="focus-desc">
+              We design autonomous AI agents and intelligent data engines. We bypass simple wrapper structures to create core utility and model orchestration layers.
+            </p>
+          </div>
+
+          <div class="focus-cell">
+            <span class="card-index">03</span>
+            <div class="focus-icon"><i data-lucide="database" style="width:24px; height:24px;"></i></div>
+            <h3 class="focus-title">Digital Infra</h3>
+            <p class="focus-desc">
+              We develop developer tools, microservices, and specialized databases. We create the raw building blocks that enable rapid developer velocities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRINCIPLES / WHAT WE STAND FOR (LIGHT EDITORIAL PAPER) -->
+    <section class="paper-section" id="principles">
+      <div class="container">
+        <div class="principles-layout">
+          <div class="principles-left">
+            <span class="eyebrow" style="margin-bottom: 1.5rem;">
+              <span class="eyebrow-dot"></span> What We Stand For
+            </span>
+            <h2 class="section-heading">
+              Three ideas we <span class="accent-italic">refuse to compromise</span><span class="accent-dot">.</span>
+            </h2>
+          </div>
+
+          <div class="principles-right">
+            <div class="principle-row">
+              <span class="card-index">01</span>
+              <div>
+                <h3 class="principle-title">Validate First</h3>
+                <p class="principle-desc">Demand before code. We test positioning, interview buyers, and prove urgency before committing engineering cycles to any venture.</p>
+              </div>
+            </div>
+
+            <div class="principle-row">
+              <span class="card-index">02</span>
+              <div>
+                <h3 class="principle-title">Ship With Speed</h3>
+                <p class="principle-desc">Our pre-configured studio stack removes boilerplate overhead so functional MVPs reach real customers in weeks instead of quarters.</p>
+              </div>
+            </div>
+
+            <div class="principle-row">
+              <span class="card-index">03</span>
+              <div>
+                <h3 class="principle-title">Equity Alignment</h3>
+                <p class="principle-desc">We only win when the company wins. No billable hours, no agency retainers — strictly long-term ownership alongside committed founders.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PORTFOLIO / SPIN-OFFS (LIGHT 2x2 HAIRLINE GRID) -->
+    <section class="paper-section" id="portfolio">
+      <div class="container">
+        <div class="section-top section-top-split">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 1.25rem;">
+              <span class="eyebrow-dot"></span> Spin-offs
+            </span>
+            <h2 class="section-heading">Building the future<span class="accent-dot">.</span></h2>
+            <p class="section-lead" style="margin-top: 1rem;">Active products currently engineered and incubated inside Ancrit.</p>
+          </div>
+          <button class="btn btn-ghost-light" id="portfolio-pitch-btn" type="button">
+            Pitch a Venture <i data-lucide="arrow-up-right" style="width:14px; height:14px;"></i>
           </button>
         </div>
 
+        <div class="portfolio-grid-2x2">
+          <span class="circuit-cross cross-center" aria-hidden="true">+</span>
+
+          <!-- Venture 1 -->
+          <div class="venture-card" id="portfolio-card-aether">
+            <div>
+              <div class="venture-card-top">
+                <span class="card-index" style="margin-bottom:0;">01</span>
+                <span class="venture-status">Live</span>
+              </div>
+              <div class="venture-sector">
+                <span class="sector-dot" style="background: var(--dot-live);"></span> AI Agents · DevOps
+              </div>
+              <h3 class="venture-name">Aether AI</h3>
+              <p class="venture-summary">Autonomous agent orchestration for continuous integration pipelines.</p>
+            </div>
+            <div class="venture-card-bottom">
+              <span class="venture-tags-mono">Stage: Production · SaaS</span>
+              <i data-lucide="arrow-up-right" class="venture-arrow" style="width:18px; height:18px;"></i>
+            </div>
+          </div>
+
+          <!-- Venture 2 -->
+          <div class="venture-card" id="portfolio-card-logikflow">
+            <div>
+              <div class="venture-card-top">
+                <span class="card-index" style="margin-bottom:0;">02</span>
+                <span class="venture-status">Beta</span>
+              </div>
+              <div class="venture-sector">
+                <span class="sector-dot" style="background: var(--dot-beta);"></span> B2B SaaS · Workflows
+              </div>
+              <h3 class="venture-name">Logikflow</h3>
+              <p class="venture-summary">Visual procurement workflow automation for mid-market manufacturing.</p>
+            </div>
+            <div class="venture-card-bottom">
+              <span class="venture-tags-mono">Stage: Private Beta · Next.js</span>
+              <i data-lucide="arrow-up-right" class="venture-arrow" style="width:18px; height:18px;"></i>
+            </div>
+          </div>
+
+          <!-- Venture 3 -->
+          <div class="venture-card" id="portfolio-card-indexdb">
+            <div>
+              <div class="venture-card-top">
+                <span class="card-index" style="margin-bottom:0;">03</span>
+                <span class="venture-status">In Development</span>
+              </div>
+              <div class="venture-sector">
+                <span class="sector-dot" style="background: var(--dot-dev);"></span> Infrastructure · Database
+              </div>
+              <h3 class="venture-name">IndexDB</h3>
+              <p class="venture-summary">Lightweight, ultra-low latency JSON storage layer built in Rust.</p>
+            </div>
+            <div class="venture-card-bottom">
+              <span class="venture-tags-mono">Stage: Active Build · Open Source</span>
+              <i data-lucide="arrow-up-right" class="venture-arrow" style="width:18px; height:18px;"></i>
+            </div>
+          </div>
+
+          <!-- Venture 4: Open Slot -->
+          <div class="venture-card venture-card-open">
+            <div>
+              <div class="venture-card-top">
+                <span class="card-index" style="margin-bottom:0;">04</span>
+                <span class="venture-status">Open Slot</span>
+              </div>
+              <div class="venture-sector">
+                <span class="sector-dot" style="background: var(--emperor);"></span> Co-Build With Ancrit
+              </div>
+              <h3 class="venture-name">Your next venture</h3>
+              <p class="venture-summary">We reserve one co-build slot per cohort for founders with a validated thesis and relentless execution.</p>
+            </div>
+            <div class="venture-card-bottom">
+              <button class="ink-link" id="slot-pitch-btn" type="button" style="color: var(--emperor);">
+                Submit Your Concept <i data-lucide="arrow-up-right" style="width:13px; height:13px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE ENGINE / PROCESS (VIVID EMPEROR VIOLET BAND) -->
+    <section class="process-band" id="process">
+      <div class="container">
+        <div class="section-top section-top-split" style="margin-bottom: 1.5rem;">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 1.25rem;">
+              <span class="eyebrow-dot"></span> The Engine
+            </span>
+            <h2 class="section-heading">Our rapid, systematic path to market readiness.</h2>
+          </div>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--lavender)" aria-hidden="true" style="opacity:0.9;">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+          </svg>
+        </div>
+
+        <div class="process-timeline-rail" aria-hidden="true">
+          <span class="rail-node active"></span>
+          <span class="rail-node"></span>
+          <span class="rail-node"></span>
+          <span class="rail-node"></span>
+        </div>
+
+        <div class="process-grid-4">
+          <div class="process-step" id="step-validate">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Validate</h3>
+            <div class="step-rule"></div>
+            <p class="step-desc">We pitch mock landings, perform deep customer discovery, and validate customer demand before writing a single line of production code.</p>
+          </div>
+
+          <div class="process-step" id="step-build">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Build</h3>
+            <div class="step-rule"></div>
+            <p class="step-desc">Our in-house design and engineering stack builds functional MVPs in weeks, leveraging pre-configured Auth, Billing, and UI boilerplate.</p>
+          </div>
+
+          <div class="process-step" id="step-launch">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Launch</h3>
+            <div class="step-rule"></div>
+            <p class="step-desc">We direct GTM strategy, run initial customer onboarding campaigns, release publicly, and optimize product-market alignment.</p>
+          </div>
+
+          <div class="process-step" id="step-scale">
+            <span class="step-num">04</span>
+            <h3 class="step-title">Scale</h3>
+            <div class="step-rule"></div>
+            <p class="step-desc">Once traction is clear, we recruit dedicated operating co-founders, transfer ownership, raise seed VC, and step into advisory roles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CO-BUILD CTA (DARK ATMOSPHERIC) -->
+    <section class="cta-band" id="co-build">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="container cta-inner">
+        <span class="eyebrow eyebrow-dark eyebrow-pill">
+          <span class="eyebrow-dot"></span> Co-Build
+        </span>
+        <h2 class="cta-title">Be part of <span class="accent-italic-light">what's next.</span></h2>
+        <p class="cta-desc">
+          Are you a technical builder, domain expert, or seasoned startup founder? We provide $150k in starting capital, design support, engineering resources, and a validated thesis.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-lavender" id="cta-pitch-btn" type="button">
+            Pitch Your Idea <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+          </button>
+          <a href="#portfolio" class="btn btn-ghost-dark">Explore Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. FOOTER (DARK OBSIDIAN + GIANT WATERMARK) -->
+  <footer class="footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="nav-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" opacity="0.35"/>
+              <path d="M12 3a9 9 0 0 1 9 9c0 3.5-2.5 6-5.5 6S10 15.5 10 12.5 11.8 9 14 9"/>
+              <circle cx="14" cy="12.5" r="1.4" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Ancrit</span>
+          </a>
+          <p class="footer-desc">
+            A modern Venture Studio &amp; Startup Builder. We design, engineer, and scale B2B software systems from zero to breakout.
+          </p>
+          <div class="social-row">
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="X">
+              <i data-lucide="twitter" style="width:15px; height:15px;"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+              <i data-lucide="linkedin" style="width:15px; height:15px;"></i>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+              <i data-lucide="github" style="width:15px; height:15px;"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Studio</h4>
+          <ul class="footer-list">
+            <li><a href="#thesis">Thesis</a></li>
+            <li><a href="#focus">Focus Areas</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#process">Process</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Connect</h4>
+          <ul class="footer-list">
+            <li><a href="#" id="footer-btn-pitch">Pitch Idea</a></li>
+            <li><a href="mailto:build@ancrit.com">Email Us</a></li>
+            <li><a href="#co-build">Co-Build</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="hq-badge">Ancrit Studio HQ</span>
+          <p class="footer-contact-line">
+            <i data-lucide="mail" style="width:14px; height:14px;"></i> build@ancrit.com
+          </p>
+          <p class="footer-contact-line">
+            <i data-lucide="activity" style="width:14px; height:14px;"></i> Status: Building v1.0
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer" id="disclaimer-card">
+        <i data-lucide="info" style="width:18px; height:18px; flex-shrink:0; color: var(--cobalt); margin-top:2px;"></i>
+        <p>
+          <strong>Studio Disclaimer:</strong> Ancrit operates exclusively as a venture builder and incubator. We are not an agency, software house, or consultant group. We do not provide development services for hire. We invest capital, code, and operational hours strictly into our own internal spin-offs or in equity-based partnerships with validation-driven co-founders.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Ancrit Inc. All rights reserved.</span>
+        <span style="color: var(--cobalt);">◆</span>
+        <span>Built for the ones who build</span>
       </div>
     </div>
 
+    <div class="footer-giant-wordmark" aria-hidden="true">Ancrit</div>
+  </footer>
+
+  <!-- Interactive Pitch Modal -->
+  <div class="modal-overlay" id="pitch-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal" type="button">
+        <i data-lucide="x" style="width:16px; height:16px;"></i>
+      </button>
+
+      <div id="modal-form-body">
+        <span class="eyebrow" style="margin-bottom: 0.75rem;">
+          <span class="eyebrow-dot"></span> Venture Submission
+        </span>
+        <h3 class="modal-title" id="modal-heading">Pitch Your Venture</h3>
+        <p class="modal-subtitle">Tell us about what you want to build. We review submissions within 48 hours.</p>
+
+        <form id="pitch-form" novalidate>
+          <div class="form-group">
+            <label for="founder-name" class="form-label">Your Name <span class="req">*</span></label>
+            <input type="text" id="founder-name" class="form-input" placeholder="Sarah Chen" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="founder-email" class="form-label">Email Address <span class="req">*</span></label>
+            <input type="email" id="founder-email" class="form-input" placeholder="sarah@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label for="founder-pitch" class="form-label">The Concept / Product Idea <span class="req">*</span></label>
+            <textarea id="founder-pitch" class="form-input" placeholder="Describe the problem, solution, and validation you have done..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="founder-deck" class="form-label">Deck or Pitch Link (Optional)</label>
+            <input type="url" id="founder-deck" class="form-input" placeholder="https://docsend.com/..." autocomplete="url">
+          </div>
+
+          <button type="submit" class="btn btn-emperor" style="width: 100%; margin-top: 0.75rem;" id="form-submit-btn">
+            Submit Pitch Idea <i data-lucide="arrow-up-right" style="width:15px; height:15px;"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="form-success-message" id="modal-success-body">
+        <div class="success-icon-wrapper">
+          <i data-lucide="check" style="width:26px; height:26px;"></i>
+        </div>
+        <h3 class="modal-title">Pitch Received</h3>
+        <p class="modal-subtitle">
+          Thanks for sharing. Our investment team will review the concept and contact you if we see potential alignment.
+        </p>
+        <button class="btn btn-ghost-light" style="width: 100%;" id="success-close-btn" type="button">
+          Return to Studio
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- Lucide Icons CDN -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- Local Javascript logic -->
   <script src="script.js"></script>
 </body>
 </html>
