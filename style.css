@@ -1272,7 +1272,7 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: 3rem;
-  padding-bottom: 3.5rem;
+  padding-bottom: 2.25rem;
 }
 
 @media (min-width: 768px) {
@@ -1389,7 +1389,7 @@ button {
   gap: 1rem;
   align-items: center;
   justify-content: space-between;
-  padding: 1.75rem 0 2.5rem;
+  padding: 1.25rem 0 1rem;
   font-family: var(--font-mono);
   font-size: 0.65rem;
   text-transform: uppercase;
@@ -1412,7 +1412,7 @@ button {
   user-select: none;
   pointer-events: none;
   letter-spacing: -0.04em;
-  margin-top: 0.5rem;
+  margin-top: 0;
 }
 
 /* =============================================================
