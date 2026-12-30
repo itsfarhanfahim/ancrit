@@ -515,10 +515,10 @@ button {
 .hero-line-heavy {
   display: block;
   font-family: var(--font-hero);
-  font-size: clamp(2.6rem, 7.2vw, 5.6rem);
+  font-size: clamp(3rem, 13.5vw, 3.7rem);
   font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
   background: linear-gradient(105deg, #E9E6FF, #AA99FF 22%, #F7F7F7 40%, #6529B2 60%, #E9E6FF 78%, #AA99FF);
   background-size: 220% auto;
@@ -533,11 +533,22 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2.3rem, 6vw, 4.7rem);
-  line-height: 0.96;
+  font-size: clamp(3.4rem, 15vw, 4.4rem);
+  line-height: 0.92;
   letter-spacing: -0.02em;
   color: var(--dark-ink);
   margin-top: 0.1rem;
+}
+
+@media (min-width: 768px) {
+  .hero-line-heavy {
+    font-size: clamp(2.9rem, 9vw, 5.9rem);
+    letter-spacing: -0.03em;
+  }
+
+  .hero-line-serif {
+    font-size: clamp(3.3rem, 10.2vw, 6.8rem);
+  }
 }
 
 /* Marquee Ticker */
