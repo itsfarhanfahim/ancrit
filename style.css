@@ -341,7 +341,7 @@ button {
   font-size: 0.66rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: var(--dark-muted);
+  color: rgba(245, 243, 238, 0.82);
   padding: 0.45rem 0.85rem;
   border-radius: 9999px;
   border: 1px solid transparent;
@@ -350,9 +350,9 @@ button {
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--dark-ink);
+  color: #FFFFFF;
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .nav-cta {
@@ -542,15 +542,29 @@ button {
 
 /* Marquee Ticker */
 .ticker-band {
-  width: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.025);
-  padding: 0.85rem 0;
-  margin: 1.5rem 0 2rem;
+  width: calc(100% - 2.5rem);
+  max-width: var(--container-max);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 14, 0.92) 0%,
+    rgba(22, 16, 36, 0.55) 50%,
+    rgba(10, 10, 14, 0.92) 100%
+  );
+  padding: 0.62rem 0;
+  margin: 1.5rem auto 2rem;
   overflow: hidden;
   position: relative;
   z-index: 2;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (min-width: 768px) {
+  .ticker-band {
+    width: calc(100% - 5rem);
+  }
 }
 
 .ticker-track {
@@ -566,7 +580,7 @@ button {
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: var(--dark-muted);
+  color: var(--dark-ink);
   white-space: nowrap;
 }
 
@@ -576,7 +590,7 @@ button {
   font-size: 1.25rem;
   text-transform: none;
   letter-spacing: 0;
-  color: var(--lavender);
+  color: var(--cobalt);
 }
 
 .ticker-sep {
@@ -587,7 +601,7 @@ button {
 .hero-subtitle {
   max-width: 640px;
   font-size: 1.05rem;
-  color: var(--dark-muted);
+  color: rgba(245, 243, 238, 0.9);
   line-height: 1.65;
   margin-bottom: 2.25rem;
 }
