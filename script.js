@@ -9,16 +9,90 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // 2. Scroll Progress Bar inside Floating Navbar
+  // 2. Section-Synced Scroll Progress Bar inside Floating Navbar
   const navProgress = document.getElementById('nav-progress');
+  const siteHeader = document.getElementById('site-header');
+  const navSectionLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
+    .map(link => {
+      const target = document.querySelector(link.getAttribute('href'));
+      return target ? { link, target } : null;
+    })
+    .filter(Boolean);
+
   const updateProgress = () => {
-    if (!navProgress) return;
+    if (!navProgress || !siteHeader) return;
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    const navbarRect = siteHeader.getBoundingClientRect();
+    const navbarWidth = navbarRect.width || 1;
+    const hasVisibleLinks = navSectionLinks.some(({ link }) => link.getBoundingClientRect().width > 0);
+
+    // Fallback for mobile view where nav links are hidden
+    if (!hasVisibleLinks || navSectionLinks.length === 0) {
+      const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      navProgress.style.width = `${percent}%`;
+      return;
+    }
+
+    // Offset so a section becomes active cleanly when its top nears the navbar
+    const anchorOffset = Math.min(window.innerHeight * 0.25, 180);
+    const scrollPos = scrollTop + anchorOffset;
+
+    const points = navSectionLinks.map(({ link, target }) => {
+      const linkRect = link.getBoundingClientRect();
+      return {
+        link,
+        top: target.getBoundingClientRect().top + scrollTop,
+        endX: Math.max(0, linkRect.right - navbarRect.left)
+      };
+    });
+
+    // Build start -> section1 -> section2 -> ... -> bottom
+    let targetWidth = 0;
+    let activeLink = null;
+
+    if (scrollPos < points[0].top) {
+      // Smoothly approach the first link's right edge while scrolling through the hero
+      const ratio = points[0].top > 0 ? Math.max(0, scrollPos / points[0].top) : 0;
+      targetWidth = ratio * points[0].endX;
+    } else {
+      activeLink = points[0].link;
+      targetWidth = points[0].endX;
+
+      for (let i = 0; i < points.length - 1; i++) {
+        const curr = points[i];
+        const next = points[i + 1];
+        if (scrollPos >= curr.top && scrollPos < next.top) {
+          const span = next.top - curr.top || 1;
+          const progress = (scrollPos - curr.top) / span;
+          targetWidth = curr.endX + progress * (next.endX - curr.endX);
+          activeLink = curr.link;
+          break;
+        }
+        if (scrollPos >= next.top) {
+          activeLink = next.link;
+          targetWidth = next.endX;
+        }
+      }
+
+      const last = points[points.length - 1];
+      if (scrollPos >= last.top) {
+        const endScroll = Math.max(last.top + 1, docHeight + anchorOffset);
+        const progress = Math.min(1, Math.max(0, (scrollPos - last.top) / (endScroll - last.top)));
+        targetWidth = last.endX + progress * (navbarWidth - last.endX);
+        activeLink = last.link;
+      }
+    }
+
+    const percent = Math.min(100, Math.max(0, (targetWidth / navbarWidth) * 100));
     navProgress.style.width = `${percent}%`;
+
+    navSectionLinks.forEach(({ link }) => {
+      link.classList.toggle('active', link === activeLink);
+    });
   };
   window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
 
   // 3. Mobile Drawer Toggle

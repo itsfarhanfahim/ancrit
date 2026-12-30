@@ -639,7 +639,7 @@ button {
 .paper-section {
   background-color: var(--paper);
   color: var(--ink);
-  padding: 5.98rem 0;
+  padding: 5.38rem 0;
   border-top: 1px solid var(--hairline);
   position: relative;
 }
@@ -1084,7 +1084,7 @@ button {
   position: relative;
   background: linear-gradient(135deg, #521E96 0%, #6529B2 52%, #7D3FD1 100%);
   color: #FFFFFF;
-  padding: 5.98rem 0;
+  padding: 5.38rem 0;
   overflow: hidden;
 }
 
@@ -1204,7 +1204,7 @@ button {
   position: relative;
   background-color: var(--obsidian);
   color: var(--dark-ink);
-  padding: 6.9rem 0;
+  padding: 6.21rem 0;
   text-align: center;
   overflow: hidden;
 }
