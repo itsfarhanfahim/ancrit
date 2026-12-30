@@ -653,7 +653,7 @@ button {
 .paper-section {
   background-color: var(--paper);
   color: var(--ink);
-  padding: 5.98rem 0;
+  padding: 3.75rem 0;
   border-top: 1px solid var(--hairline);
   position: relative;
 }
@@ -661,8 +661,8 @@ button {
 .section-top {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: 4rem;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
 }
 
 @media (min-width: 768px) {
@@ -676,7 +676,7 @@ button {
 .section-cta-bottom {
   display: flex;
   justify-content: flex-start;
-  margin-top: 2.5rem;
+  margin-top: 1.75rem;
 }
 
 .section-heading {
@@ -1098,7 +1098,7 @@ button {
   position: relative;
   background: linear-gradient(135deg, #521E96 0%, #6529B2 52%, #7D3FD1 100%);
   color: #FFFFFF;
-  padding: 5.98rem 0;
+  padding: 3.75rem 0;
   overflow: hidden;
 }
 
@@ -1218,7 +1218,7 @@ button {
   position: relative;
   background-color: var(--obsidian);
   color: var(--dark-ink);
-  padding: 6.9rem 0;
+  padding: 4.25rem 0;
   text-align: center;
   overflow: hidden;
 }
