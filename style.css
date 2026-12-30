@@ -443,9 +443,9 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background-color: #161124;
+  background-color: var(--obsidian);
   color: var(--dark-ink);
-  padding: 7.5rem 0 3rem;
+  padding: 8.5rem 0 4.5rem;
   overflow: hidden;
 }
 
@@ -453,9 +453,8 @@ button {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 75% 70% at 38% 35%, rgba(101, 41, 178, 0.62), transparent 68%),
-    radial-gradient(ellipse 55% 50% at 62% 28%, rgba(130, 80, 220, 0.34), transparent 65%),
-    radial-gradient(ellipse 80% 55% at 50% 85%, rgba(40, 26, 72, 0.7), transparent 72%);
+    radial-gradient(ellipse 65% 55% at 50% 35%, rgba(101, 41, 178, 0.36), transparent 68%),
+    radial-gradient(ellipse 40% 35% at 50% 28%, rgba(170, 153, 255, 0.18), transparent 65%);
   pointer-events: none;
 }
 
@@ -509,19 +508,19 @@ button {
 }
 
 .hero-title-wrap {
-  margin-top: 1.5rem;
-  margin-bottom: 1.25rem;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-line-heavy {
   display: block;
   font-family: var(--font-hero);
-  font-size: clamp(2.8rem, 11vw, 3.8rem);
+  font-size: clamp(3.2rem, 11vw, 8.6rem);
   font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
-  background: linear-gradient(105deg, #F5F3EE, #E9E6FF 25%, #AA99FF 48%, #6529B2 68%, #E9E6FF 85%, #F5F3EE);
+  background: linear-gradient(105deg, #E9E6FF, #AA99FF 22%, #F7F7F7 40%, #6529B2 60%, #E9E6FF 78%, #AA99FF);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -534,37 +533,24 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(2.5rem, 9.5vw, 3.4rem);
-  line-height: 0.95;
+  font-size: clamp(2.8rem, 8.5vw, 6.8rem);
+  line-height: 0.96;
   letter-spacing: -0.02em;
   color: var(--dark-ink);
-  margin-top: 0.12rem;
-}
-
-@media (min-width: 768px) {
-  .hero-line-heavy {
-    font-size: clamp(3rem, 8.2vw, 6.2rem);
-    letter-spacing: -0.03em;
-  }
-
-  .hero-line-serif {
-    font-size: clamp(2.7rem, 6.8vw, 5.2rem);
-  }
+  margin-top: 0.15rem;
 }
 
 /* Marquee Ticker */
 .ticker-band {
-  width: min(1240px, calc(100% - 3rem));
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  background: rgba(10, 9, 14, 0.68);
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
   padding: 0.85rem 0;
-  margin: 1.15rem auto 1.4rem;
+  margin: 1.5rem 0 2rem;
   overflow: hidden;
   position: relative;
   z-index: 2;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
 .ticker-track {
@@ -578,10 +564,9 @@ button {
 .ticker-item {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: #F5F3EE;
+  color: var(--dark-muted);
   white-space: nowrap;
 }
 
@@ -591,7 +576,7 @@ button {
   font-size: 1.25rem;
   text-transform: none;
   letter-spacing: 0;
-  color: var(--cobalt);
+  color: var(--lavender);
 }
 
 .ticker-sep {
@@ -601,10 +586,10 @@ button {
 
 .hero-subtitle {
   max-width: 640px;
-  font-size: 1.02rem;
-  color: rgba(245, 243, 238, 0.88);
-  line-height: 1.62;
-  margin-bottom: 1.65rem;
+  font-size: 1.05rem;
+  color: var(--dark-muted);
+  line-height: 1.65;
+  margin-bottom: 2.25rem;
 }
 
 .hero-actions {
@@ -620,7 +605,7 @@ button {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-top: 2.25rem;
+  margin-top: 4.5rem;
   width: 100%;
 }
 
@@ -654,7 +639,7 @@ button {
 .paper-section {
   background-color: var(--paper);
   color: var(--ink);
-  padding: 5.38rem 0;
+  padding: 5.98rem 0;
   border-top: 1px solid var(--hairline);
   position: relative;
 }
@@ -1099,7 +1084,7 @@ button {
   position: relative;
   background: linear-gradient(135deg, #521E96 0%, #6529B2 52%, #7D3FD1 100%);
   color: #FFFFFF;
-  padding: 5.38rem 0;
+  padding: 5.98rem 0;
   overflow: hidden;
 }
 
@@ -1219,7 +1204,7 @@ button {
   position: relative;
   background-color: var(--obsidian);
   color: var(--dark-ink);
-  padding: 6.21rem 0;
+  padding: 6.9rem 0;
   text-align: center;
   overflow: hidden;
 }
