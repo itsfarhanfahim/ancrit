@@ -1531,6 +1531,173 @@ textarea.form-input {
   margin-bottom: 1.25rem;
 }
 
+/* Minimal content-layout helpers (reusing existing design tokens) */
+.pillars-cell {
+  border-top: none;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.pillars-cell:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 768px) {
+  .pillars-cell {
+    border-right: none;
+  }
+  .pillars-cell:nth-child(even) {
+    border-right: 1px solid var(--hairline);
+  }
+  .pillars-cell:nth-child(4),
+  .pillars-cell:nth-child(5) {
+    border-bottom: none;
+  }
+}
+
+.ventures-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--hairline);
+}
+
+@media (min-width: 960px) {
+  .ventures-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ventures-grid-3 .venture-card {
+  border-right: none;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.ventures-grid-3 .venture-card:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 960px) {
+  .ventures-grid-3 .venture-card {
+    border-bottom: none;
+    border-right: 1px solid var(--hairline);
+  }
+  .ventures-grid-3 .venture-card:last-child {
+    border-right: none;
+  }
+}
+
+.cobuild-list {
+  list-style: none;
+  width: 100%;
+  max-width: 580px;
+  border-top: 1px solid var(--dark-hairline);
+  margin: 0 0 2.5rem;
+  text-align: left;
+}
+
+.cobuild-list li {
+  padding: 0.9rem 0 0.9rem 1.25rem;
+  position: relative;
+  border-bottom: 1px solid var(--dark-hairline);
+  font-size: 0.96rem;
+  color: var(--dark-muted);
+  line-height: 1.6;
+}
+
+.cobuild-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.45rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--cobalt);
+}
+
+.cobuild-list strong {
+  color: var(--dark-ink);
+  font-weight: 600;
+}
+
+.team-avatar {
+  width: 68px;
+  height: 68px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--paper-deep);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--emperor);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-role {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--emperor);
+  margin-bottom: 0.85rem;
+}
+
+.involved-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.dispatch-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dispatch-input {
+  flex: 1 1 150px;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--dark-ink);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--dark-hairline);
+  border-radius: var(--radius-sharp);
+  padding: 0.65rem 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.dispatch-input::placeholder {
+  color: var(--dark-muted);
+}
+
+.dispatch-input:focus {
+  border-color: var(--cobalt);
+}
+
+.dispatch-btn {
+  padding: 0.65rem 1.05rem;
+  font-size: 0.65rem;
+}
+
+.dispatch-feedback {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--cobalt);
+  margin-top: 0.55rem;
+  min-height: 1rem;
+}
+
 /* =============================================================
    ANIMATIONS
    ============================================================= */

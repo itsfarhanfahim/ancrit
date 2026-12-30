@@ -63,16 +63,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Pitch Modal Logic
+  // 5. Conversation / Co-Build Modal Logic
   const pitchModal = document.getElementById('pitch-modal');
   const openModalBtns = [
     document.getElementById('nav-cta-pitch'),
     document.getElementById('mobile-cta-pitch'),
-    document.getElementById('hero-cta-pitch'),
-    document.getElementById('portfolio-pitch-btn'),
-    document.getElementById('slot-pitch-btn'),
     document.getElementById('cta-pitch-btn'),
-    document.getElementById('footer-btn-pitch')
+    document.getElementById('involved-cobuild-btn'),
+    document.getElementById('involved-investor-btn'),
+    document.getElementById('footer-btn-contact'),
+    document.getElementById('footer-btn-pitch'),
+    document.getElementById('footer-btn-investor')
   ];
   const closeModalBtn = document.getElementById('modal-close-btn');
   const successCloseBtn = document.getElementById('success-close-btn');
@@ -132,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 6. Pitch Form Submission (Simulated Delay)
+  // 6. Conversation Form Submission (Simulated Delay)
   if (pitchForm) {
     pitchForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -143,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const originalHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting pitch...';
+      submitBtn.textContent = 'Sending...';
 
       setTimeout(() => {
         submitBtn.disabled = false;
@@ -163,6 +164,23 @@ document.addEventListener('DOMContentLoaded', () => {
           pitchForm.reset();
         }, 300);
       }, 1200);
+    });
+  }
+
+  // 7. Footer Dispatch Subscribe Form
+  const dispatchForm = document.getElementById('dispatch-form');
+  const dispatchFeedback = document.getElementById('dispatch-feedback');
+  if (dispatchForm) {
+    dispatchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!dispatchForm.checkValidity()) {
+        dispatchForm.reportValidity();
+        return;
+      }
+      if (dispatchFeedback) {
+        dispatchFeedback.textContent = 'Subscribed. Occasional notes only—no noise.';
+      }
+      dispatchForm.reset();
     });
   }
 });
