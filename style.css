@@ -309,7 +309,7 @@ button {
 
 @font-face {
   font-family: 'BonvenoCF-Light';
-  src: url('https://cdn.jsdelivr.net/npm/idbstudio@1.10.13/dist/fonts/BonvenoCF-Light-webfont510c73b6578922bc8650e966742f3dad.woff') format('woff');
+  src: url('fonts/BonvenoCF-Light.woff') format('woff');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -319,16 +319,21 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--dark-ink);
+  color: #f5f5f5;
   font-family: 'BonvenoCF-Light', var(--font-sans);
   font-weight: 300;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
+  font-synthesis: none;
+  font-size: 1.12rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .nav-logo svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
   color: var(--cobalt);
 }
 
