@@ -834,12 +834,21 @@ button {
 
 /* Focus Areas Marquee (Light) */
 .serif-marquee-band {
-  width: 100%;
+  width: calc(100% - 2.5rem);
+  max-width: var(--container-max);
+  margin: 0 auto;
   overflow: hidden;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
   padding: 1.5rem 0;
-  margin-bottom: 0;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (min-width: 768px) {
+  .serif-marquee-band {
+    width: calc(100% - 5rem);
+  }
 }
 
 .serif-marquee-track {
